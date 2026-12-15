@@ -3,6 +3,7 @@
 #include <vector>
 #include "FiniteFunctions.h"
 #include <filesystem> //To check extensions in a nice way
+#include <math.h>
 
 #include "gnuplot-iostream.h" //Needed to produce plots (not part of the course) 
 
@@ -63,7 +64,11 @@ Integration by hand (output needed to normalise function when plotting)
 */ 
 double FiniteFunction::integrate(int Ndiv){ //private
   //ToDo write an integrator
-  return -99;  
+  float Xsum = 0;
+  for (float i = 0; i <Ndiv; ++i) {
+        Xsum +=1/(i+1);
+    }
+return Xsum; 
 }
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
@@ -149,7 +154,7 @@ std::vector< std::pair<double,double> > FiniteFunction::scanFunction(int Nscan){
   for (int i = 0; i < Nscan; i++){
     function_scan.push_back( std::make_pair(x,this->callFunction(x)/m_Integral));
     x += step;
-  }
+  }  
   return function_scan;
 }
 
